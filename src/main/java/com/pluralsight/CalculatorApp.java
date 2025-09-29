@@ -5,44 +5,26 @@ import java.util.Scanner;
 public class CalculatorApp {
     public static void main(String[] args) {
         //creates scanner to answer user input
-        Scanner myScanner= new Scanner(System.in);
+        Scanner myScanner = new Scanner(System.in);
 
         System.out.println("enter the first number");
         double firstNumber = myScanner.nextDouble();
         System.out.println("enter the second number");
         double secondNumber = myScanner.nextDouble();
+
+        myScanner.nextLine(); //holds enter for line input
 // Ask user for operation
-        System.out.println("Choose an operation: +, -, *, /");
-        char operator = myScanner.next().charAt(0);
+        System.out.println("what do you want to do? : add, subtract, multiply , divide");
 
-        double result;
+        String action = myScanner.nextLine();
 
-        switch (operator) {
-            case '+':
-                result = firstNumber + secondNumber;
-                System.out.println("Result: " + result);
-                break;
-            case '-':
-                result = firstNumber - secondNumber;
-                System.out.println("Result: " + result);
-                break;
-            case '*':
-                result = firstNumber * secondNumber;
-                System.out.println("Result: " + result);
-                break;
-            case '/':
-                if (secondNumber != 0) {
-                    result = firstNumber / secondNumber;
-                    System.out.println("Result: " + result);
-                } else {
-                    System.out.println("Error: Division by zero is undefined.");
-                }
-                break;
-        }
-
-        // Close the scanner
-        myScanner.close();
-
-
+        if (action.equals("add")) {
+            System.out.println(firstNumber + secondNumber);
+        } else if (action.equals("subtract")) {
+            System.out.println(firstNumber - secondNumber);
+        } else if (action.equals("multiply")) {
+            System.out.println(firstNumber * secondNumber);
+        } else if (action.equals("divide")) {
+            System.out.println(firstNumber / secondNumber);        }
     }
 }
